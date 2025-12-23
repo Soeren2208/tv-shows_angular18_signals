@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ShowList } from './show-list';
+import { MainViewComponent } from './main-view.component';
 
-describe('ShowList', () => {
-  let component: ShowList;
-  let fixture: ComponentFixture<ShowList>;
+describe('MainViewComponent', () => {
+  let component: MainViewComponent;
+  let fixture: ComponentFixture<MainViewComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ShowList]
+      imports: [MainViewComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ShowList);
+    fixture = TestBed.createComponent(MainViewComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

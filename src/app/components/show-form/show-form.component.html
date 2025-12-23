@@ -1,0 +1,39 @@
+<h2>Serie hinzufügen:</h2>
+<form (submit)="onSubmit($event)">
+  <div class="mb-2">
+    <label class="form-label">Id:</label>
+    <input
+      class="form-control"
+      type="number"
+      [value]="this.dataService.nextId()" disabled
+    />
+  </div>
+  <div class="mb-2">
+    <label class="form-label">Titel</label>
+    <input
+      class="form-control"
+      type="text"
+      placeholder="Hier den Titel der Serie eingeben!"
+      [field]="this.showForm.title"
+    />
+
+    <!-- Pflichtfeld-Fehler -->
+    @if (showForm.title().errors().length > 0 && showForm.title().touched()) {
+      <div class="error">
+        @for (error of showForm.title().errors(); track error.kind) {
+          <small class="text-danger">{{ error.message }}</small>
+        }
+      </div>
+    }
+
+    <!-- Duplikat-Fehler -->
+    @if (duplicatedTitle()) {
+      <div class="text-danger">Titel existiert bereits</div>
+    }
+  </div>
+  <button type="submit"
+          class="btn btn-primary"
+          [disabled]="showForm().invalid() || duplicatedTitle()">
+    absenden
+  </button>
+</form>
