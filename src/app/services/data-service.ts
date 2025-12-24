@@ -25,7 +25,6 @@ export class DataService {
 
   readonly shows = this._shows.asReadonly();
 
-
   addShow(show: Show): boolean {
     if (this.isDuplicatedTitle(show.title)) {
       return false;
@@ -38,5 +37,19 @@ export class DataService {
   isDuplicatedTitle(title: string): boolean {
     const normalized = title.trim().toLowerCase();
     return this._shows().some(show => show.title.toLowerCase() === normalized);
+  }
+
+  deleteShow(show: Show): void{
+    this._shows.update(list => list.filter(s => s.id != show.id));
+  }
+
+  updateShow(updatedShow: Show): void {
+    this._shows.update(list =>
+      list.map(show =>
+        show.id === updatedShow.id
+          ? { ...show, ...updatedShow }
+          : show
+      )
+    );
   }
 }

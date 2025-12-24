@@ -3,14 +3,40 @@
   <tr>
     <th>Id</th>
     <th>Serientitel</th>
+    <th>&nbsp;</th>
+    <th>&nbsp;</th>
   </tr>
   </thead>
   <tbody>
     @for(show of shows(); track show.id){
-      <tr>
-        <td>{{show.id}}</td>
-        <td>{{show.title}}</td>
-      </tr>
+      @if (editingShowId() === show.id) {
+        <tr>
+          <td>{{ show.id }}</td>
+          <td>
+            <input
+              class="form-control"
+              type="text"
+              [value]="editShow()?.title"
+              (input)="onEditTitle($any($event.target).value)"
+            />
+          </td>
+          <td colspan="2">
+            <button class="material-icons" (click)="saveEditShow()">save</button>
+          </td>
+        </tr>
+      }
+      @else {
+        <tr>
+          <td>{{ show.id }}</td>
+          <td>{{ show.title }}</td>
+          <td>
+            <button class="material-icons" (click)="edit(show)">edit</button>
+          </td>
+          <td>
+            <button class="material-icons" (click)="delete(show)">delete</button>
+          </td>
+        </tr>
+      }
     }
   </tbody>
 </table>
