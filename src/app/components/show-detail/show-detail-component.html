@@ -1,0 +1,15 @@
+@if(detailResource()?.hasValue()){
+  <div class="card">
+    <img
+      class="card-img-top img-fluid"
+      [src]="detailResource()!.value().image"
+      style="display: block; margin: 0 auto; max-width: 60%; height: auto;"
+      alt="{{ detailResource()!.value().title }}"
+    >
+    <div class="card-body">
+      <h4 class="card-title">{{ detailResource()!.value().title }}</h4>
+      <p class="card-text" [innerHTML]="detailResource()!.value().summary"></p>
+    </div>
+  </div>
+}
+

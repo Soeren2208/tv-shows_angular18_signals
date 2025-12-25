@@ -26,7 +26,7 @@
         </tr>
       }
       @else {
-        <tr>
+        <tr (click)="select(show)">
           <td>{{ show.id }}</td>
           <td>{{ show.title }}</td>
           <td>

@@ -4,11 +4,19 @@
   </div>
   <div class="row mt-1">
     <div class="col-md-7 mb-3">
-      <app-show-list [shows]="dataService.shows()"></app-show-list>
+      <app-show-list [shows]="dataService.shows()" (selectedShow)="onSelectedShow($event)"></app-show-list>
       <app-show-form class="mt-3"></app-show-form>
     </div>
     <div class="col-md-5">
-      <!-- DetailsComponent und FormComponent können hier eingebunden werden -->
+      @if(detailErrorMessage()){
+        <div class="alert alert-danger">
+          {{ detailErrorMessage() }}
+        </div>
+      }
+
+      @if(detailResource.hasValue()){
+        <app-show-detail [detailResource]="detailResource"></app-show-detail>
+      }
     </div>
   </div>
 </div>

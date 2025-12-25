@@ -1,4 +1,4 @@
-import {Component, Input, input, signal, Signal, WritableSignal} from '@angular/core';
+import {Component, Input, input, output, signal, Signal, WritableSignal} from '@angular/core';
 import {Show} from '../../model/show';
 import {DataService} from '../../services/data-service';
 import {FormsModule} from '@angular/forms';
@@ -16,9 +16,9 @@ export class ShowListComponent {
   shows = input<Show[]>();
   editingShowId = signal<number | null>(null);
   editShow = signal<Show | null>(null);
+  selectedShow = output<Show>();
 
   constructor(public dataService: DataService) {}
-
 
   edit(show: Show) {
     this.editingShowId.set(show.id);
@@ -43,5 +43,9 @@ export class ShowListComponent {
 
   delete(show: Show){
     this.dataService.deleteShow(show);
+  }
+
+  select(show: Show) {
+    this.selectedShow.emit(show);
   }
 }
